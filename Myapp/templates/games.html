@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+{% block title %}Games - GameX Gaming Zone{% endblock %}
+
+{% block breadcrumb %}
+<div class="breadcumb-wrapper" data-bg-src="/static/img/bg/breadcumb-bg.jpg">
+    <div class="container">
+        <div class="breadcumb-content">
+            <h1 class="breadcumb-title">Our Games</h1>
+            <ul class="breadcumb-menu"><li><a href="/">Home</a></li><li>Games</li></ul>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block content %}
+<section class="space">
+    <div class="container">
+        <!-- Search & Filter -->
+        <div class="row mb-40">
+            <div class="col-12">
+                <form method="GET" action="/games" class="d-flex flex-wrap gap-3 align-items-end">
+                    <div class="flex-grow-1">
+                        <input type="text" name="search" value="{{ search }}" class="form-control" placeholder="Search games..." style="background:#0d0d1a;border:1px solid rgba(98,64,207,0.4);color:#fff;padding:12px 15px;border-radius:8px;">
+                    </div>
+                    <div>
+                        <select name="category" class="form-control" style="background:#0d0d1a;border:1px solid rgba(98,64,207,0.4);color:#fff;padding:12px 15px;border-radius:8px;min-width:160px;">
+                            <option value="">All Categories</option>
+                            {% for val, label in categories %}
+                            <option value="{{ val }}" {% if selected_category == val %}selected{% endif %}>{{ label }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div>
+                        <button type="submit" class="th-btn">SEARCH <i class="fas fa-search ms-2"></i></button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Games Grid -->
+        <div class="row gy-30">
+            {% for game in games %}
+            <div class="col-xl-3 col-lg-4 col-sm-6">
+                <div class="game-card gradient-border">
+                    <div class="game-card-img">
+                        <a href="/game-detail/{{ game.id }}">
+                            {% if game.image %}
+                            <img src="{{ game.image.url }}" alt="{{ game.name }}" style="height:300px;">
+                            {% else %}
+                            <img src="/static/img/game/1-{{ forloop.counter|divisibleby:4|yesno:'4,0' }}{% if not forloop.counter|divisibleby:4 %}{{ forloop.counter|add:0 }}{% endif %}.png" alt="{{ game.name }}" onerror="this.src='/static/img/game/1-1.png'">
+                            {% endif %}
+                        </a>
+                    </div>
+                    <div class="game-card-details">
+                        <h3 class="box-title"><a href="/game-detail/{{ game.id }}">{{ game.name }}</a></h3>
+                        <p class="game-content">
+                            <span class="badge" style="background:rgba(98,64,207,0.3);color:#c4b5fd;padding:4px 10px;border-radius:4px;font-size:12px;">{{ game.get_category_display }}</span>
+                        </p>
+                        <p class="game-content">Price/Hr: <span class="text-theme">₹{{ game.price_per_hour }}</span></p>
+                        <p class="game-content" style="font-size:13px;">Max Players: {{ game.max_players }}</p>
+                        <a href="/game-detail/{{ game.id }}" class="th-btn mt-2" style="padding:8px 20px;font-size:13px;">VIEW DETAILS <i class="fa-solid fa-arrow-right ms-1"></i></a>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center">
+                <div class="p-5" style="background:#1a1a2e;border-radius:10px;">
+                    <i class="fas fa-gamepad" style="font-size:60px;color:var(--theme-color);margin-bottom:20px;"></i>
+                    <h3 class="text-white">No Games Found</h3>
+                    <p class="text-light">Check back soon for exciting games!</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

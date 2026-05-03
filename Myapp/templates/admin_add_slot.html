@@ -1,0 +1,41 @@
+{% extends 'admin_base.html' %}
+{% block title %}Add Slot{% endblock %}
+{% block nav_slots %}active{% endblock %}
+{% block page_title %}<i class="fas fa-plus-circle me-2" style="color:var(--primary);"></i> Add New Slot{% endblock %}
+
+{% block admin_content %}
+<div class="card-panel">
+    <form method="POST" action="/admin-add-slot">
+        {% csrf_token %}
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label class="mb-2 text-white">Select Game</label>
+                <select name="game_id" class="form-control form-control-dark" required>
+                    <option value="">-- Select Game --</option>
+                    {% for g in games %}
+                    <option value="{{ g.id }}">{{ g.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-6 mb-3">
+                <label class="mb-2 text-white">Date</label>
+                <input type="date" name="date" class="form-control form-control-dark" required>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label class="mb-2 text-white">Start Time</label>
+                <input type="time" name="start_time" class="form-control form-control-dark" required>
+            </div>
+            <div class="col-md-6 mb-3">
+                <label class="mb-2 text-white">End Time</label>
+                <input type="time" name="end_time" class="form-control form-control-dark" required>
+            </div>
+        </div>
+        <div class="d-flex gap-2">
+            <button type="submit" class="btn-primary-custom"><i class="fas fa-save me-1"></i> Save Slot</button>
+            <a href="/admin-slots" class="btn-primary-custom" style="background:#333;">Cancel</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

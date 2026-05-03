@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+{% block title %}Book Slot - GameX Gaming Zone{% endblock %}
+
+{% block breadcrumb %}
+<div class="breadcumb-wrapper" data-bg-src="/static/img/bg/breadcumb-bg.jpg">
+    <div class="container">
+        <div class="breadcumb-content">
+            <h1 class="breadcumb-title">Book a Slot</h1>
+            <ul class="breadcumb-menu"><li><a href="/">Home</a></li><li><a href="/games">Games</a></li><li>Book Slot</li></ul>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block content %}
+<section class="space">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="p-5 rounded-10" style="background:#1a1a2e;border:1px solid rgba(98,64,207,0.3);">
+                    {% if error %}
+                    <div class="alert-gaming error"><i class="fas fa-exclamation-circle me-2"></i>{{ error }}</div>
+                    {% endif %}
+
+                    {% if game %}
+                    <div class="text-center mb-4">
+                        <h2 class="text-white" style="font-size:24px;">Book Slot for <span class="text-theme">{{ game.name }}</span></h2>
+                        <p class="text-light">Price: ₹{{ game.price_per_hour }} per hour | Max Players: {{ game.max_players }}</p>
+                    </div>
+
+                    <form method="POST" action="/book-slot">
+                        {% csrf_token %}
+                        <div class="mb-4">
+                            <label class="text-white mb-2"><i class="fas fa-clock me-2"></i>Select Time Slot</label>
+                            {% if slots %}
+                            {% for slot in slots %}
+                            <div class="form-check p-3 mb-2 rounded-10" style="background:#0d0d1a;border:1px solid rgba(98,64,207,0.2);">
+                                <input class="form-check-input" type="radio" name="slot_id" value="{{ slot.id }}" id="slot_{{ slot.id }}" required style="margin-top:8px;">
+                                <label class="form-check-label text-white ms-2" for="slot_{{ slot.id }}">
+                                    <strong>{{ slot.date|date:"d M Y" }}</strong> &nbsp;|&nbsp;
+                                    {{ slot.start_time|time:"h:i A" }} - {{ slot.end_time|time:"h:i A" }}
+                                    <span class="badge ms-2" style="background:rgba(69,248,130,0.2);color:#45F882;font-size:11px;">Available</span>
+                                </label>
+                            </div>
+                            {% endfor %}
+                            {% else %}
+                            <div class="text-center p-4 rounded-10" style="background:#0d0d1a;">
+                                <p class="text-light mb-0">No available slots. Please check back later.</p>
+                            </div>
+                            {% endif %}
+                        </div>
+
+                        {% if slots %}
+                        <div class="mb-4">
+                            <label class="text-white mb-2"><i class="fas fa-users me-2"></i>Number of Players</label>
+                            <select name="num_players" class="form-control" style="background:#0d0d1a;border:1px solid rgba(98,64,207,0.4);color:#fff;padding:12px 15px;border-radius:8px;">
+                                {% for i in "1234567890" %}
+                                    {% if forloop.counter <= game.max_players %}
+                                    <option value="{{ forloop.counter }}">{{ forloop.counter }} Player{{ forloop.counter|pluralize }}</option>
+                                    {% endif %}
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <button type="submit" class="th-btn w-100">PROCEED TO PAYMENT <i class="fa-solid fa-arrow-right ms-2"></i></button>
+                        {% endif %}
+                    </form>
+                    {% else %}
+                    <div class="text-center">
+                        <p class="text-light">Please select a game first.</p>
+                        <a href="/games" class="th-btn">BROWSE GAMES</a>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

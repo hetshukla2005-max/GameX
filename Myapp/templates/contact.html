@@ -1,0 +1,80 @@
+{% extends 'base.html' %}
+{% block title %}Contact Us - GameX Gaming Zone{% endblock %}
+
+{% block breadcrumb %}
+<div class="breadcumb-wrapper" data-bg-src="/static/img/bg/breadcumb-bg.jpg">
+    <div class="container">
+        <div class="breadcumb-content">
+            <h1 class="breadcumb-title">Contact Us</h1>
+            <ul class="breadcumb-menu"><li><a href="/">Home</a></li><li>Contact</li></ul>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block content %}
+<section class="space">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-4 mb-4">
+                <div class="p-4 rounded-10 mb-4" style="background:#1a1a2e;border:1px solid rgba(98,64,207,0.2);text-align:center;">
+                    <i class="fas fa-map-marker-alt text-theme" style="font-size:30px;"></i>
+                    <h5 class="text-white mt-3">Our Location</h5>
+                    <p class="text-light">GameX Gaming Zone, Ahmedabad, Gujarat, India</p>
+                </div>
+                <div class="p-4 rounded-10 mb-4" style="background:#1a1a2e;border:1px solid rgba(98,64,207,0.2);text-align:center;">
+                    <i class="fas fa-phone text-theme" style="font-size:30px;"></i>
+                    <h5 class="text-white mt-3">Phone</h5>
+                    <p class="text-light">+91 76230 95692</p>
+                </div>
+                <div class="p-4 rounded-10" style="background:#1a1a2e;border:1px solid rgba(98,64,207,0.2);text-align:center;">
+                    <i class="fas fa-envelope text-theme" style="font-size:30px;"></i>
+                    <h5 class="text-white mt-3">Email</h5>
+                    <p class="text-light">bame@gamex.com</p>
+                </div>
+            </div>
+            <div class="col-lg-8">
+                <div class="p-5 rounded-10" style="background:#1a1a2e;border:1px solid rgba(98,64,207,0.3);">
+                    <h3 class="text-white mb-4"><i class="fas fa-paper-plane me-2 text-theme"></i>Send Us an Inquiry</h3>
+
+                    {% if success %}
+                    <div class="alert-gaming success"><i class="fas fa-check-circle me-2"></i>{{ success }}</div>
+                    {% endif %}
+                    {% if error %}
+                    <div class="alert-gaming error"><i class="fas fa-exclamation-circle me-2"></i>{{ error }}</div>
+                    {% endif %}
+
+                    <form method="POST" action="/contact">
+                        {% csrf_token %}
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="text-white mb-2">Name *</label>
+                                <input type="text" name="name" class="form-control" placeholder="Your Name" required style="background:#0d0d1a;border:1px solid rgba(98,64,207,0.4);color:#fff;padding:12px 15px;border-radius:8px;">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="text-white mb-2">Email *</label>
+                                <input type="email" name="email" class="form-control" placeholder="Your Email" required style="background:#0d0d1a;border:1px solid rgba(98,64,207,0.4);color:#fff;padding:12px 15px;border-radius:8px;">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="text-white mb-2">Phone</label>
+                                <input type="text" name="phone" class="form-control" placeholder="Your Phone" style="background:#0d0d1a;border:1px solid rgba(98,64,207,0.4);color:#fff;padding:12px 15px;border-radius:8px;">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="text-white mb-2">Subject</label>
+                                <input type="text" name="subject" class="form-control" placeholder="Subject" style="background:#0d0d1a;border:1px solid rgba(98,64,207,0.4);color:#fff;padding:12px 15px;border-radius:8px;">
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="text-white mb-2">Message *</label>
+                            <textarea name="message" class="form-control" rows="5" placeholder="Your Message" required style="background:#0d0d1a;border:1px solid rgba(98,64,207,0.4);color:#fff;padding:12px 15px;border-radius:8px;"></textarea>
+                        </div>
+                        <button type="submit" class="th-btn">SEND MESSAGE <i class="fa-solid fa-arrow-right ms-2"></i></button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

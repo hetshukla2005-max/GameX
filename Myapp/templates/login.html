@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% block title %}Login - GameX Gaming Zone{% endblock %}
+
+{% block breadcrumb %}
+<div class="breadcumb-wrapper" data-bg-src="/static/img/bg/breadcumb-bg.jpg">
+    <div class="container">
+        <div class="breadcumb-content">
+            <h1 class="breadcumb-title">Login</h1>
+            <ul class="breadcumb-menu"><li><a href="/">Home</a></li><li>Login</li></ul>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block content %}
+<section class="space">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-6 col-md-8">
+                <div class="p-5 rounded-10" style="background: #1a1a2e; border: 1px solid rgba(98,64,207,0.3);">
+                    <div class="text-center mb-4">
+                        <h2 class="sec-title text-white" style="font-size:28px;">Welcome Back <span class="text-theme">!</span></h2>
+                        <p class="text-light">Login to access your gaming dashboard</p>
+                    </div>
+
+                    {% if success %}
+                    <div class="alert-gaming success"><i class="fas fa-check-circle me-2"></i>{{ success }}</div>
+                    {% endif %}
+                    {% if error %}
+                    <div class="alert-gaming error"><i class="fas fa-exclamation-circle me-2"></i>{{ error }}</div>
+                    {% endif %}
+
+                    <form method="POST" action="/login">
+                        {% csrf_token %}
+                        <div class="mb-3">
+                            <label class="text-white mb-2"><i class="fas fa-user me-2"></i>Email</label>
+                            <input type="email" name="email" class="form-control" placeholder="Enter your email" required style="background:#0d0d1a;border:1px solid rgba(98,64,207,0.4);color:#fff;padding:12px 15px;border-radius:8px;">
+                        </div>
+                        <div class="mb-4">
+                            <label class="text-white mb-2"><i class="fas fa-lock me-2"></i>Password</label>
+                            <input type="password" name="password" class="form-control" placeholder="Enter your password" required style="background:#0d0d1a;border:1px solid rgba(98,64,207,0.4);color:#fff;padding:12px 15px;border-radius:8px;">
+                        </div>
+                        <button type="submit" class="th-btn w-100">LOGIN <i class="fa-solid fa-arrow-right ms-2"></i></button>
+                    </form>
+                    <div class="d-flex justify-content-between mt-3">
+                        <a href="/forgot-password" class="text-theme" style="font-size:14px;"><i class="fas fa-unlock-alt me-1"></i>Forgot Password?</a>
+                    </div>
+                    <p class="text-center mt-3 text-light">Don't have an account? <a href="/signup" class="text-theme">Sign Up</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

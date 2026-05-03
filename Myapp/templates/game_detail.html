@@ -1,0 +1,114 @@
+{% extends 'base.html' %}
+{% block title %}{{ game.name }} - GameX Gaming Zone{% endblock %}
+
+{% block breadcrumb %}
+<div class="breadcumb-wrapper" data-bg-src="/static/img/bg/breadcumb-bg.jpg">
+    <div class="container">
+        <div class="breadcumb-content">
+            <h1 class="breadcumb-title">{{ game.name }}</h1>
+            <ul class="breadcumb-menu"><li><a href="/">Home</a></li><li><a href="/games">Games</a></li><li>{{ game.name }}</li></ul>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block content %}
+<section class="space">
+    <div class="container">
+        <div class="row">
+            <!-- Game Info -->
+            <div class="col-lg-7 mb-40">
+                <div class="rounded-10 overflow-hidden mb-4">
+                    {% if game.image %}
+                    <img src="{{ game.image.url }}" alt="{{ game.name }}" class="w-100" style="max-height:450px;object-fit:cover;">
+                    {% else %}
+                    <img src="/static/img/game/game-s-1-1.png" alt="{{ game.name }}" class="w-100" style="max-height:450px;object-fit:cover;">
+                    {% endif %}
+                </div>
+                <div class="p-4 rounded-10" style="background:#1a1a2e;">
+                    <h2 class="text-white mb-3">{{ game.name }}</h2>
+                    <span class="badge mb-3" style="background:rgba(98,64,207,0.3);color:#c4b5fd;padding:6px 15px;border-radius:6px;">{{ game.get_category_display }}</span>
+                    <p class="text-light mt-3">{{ game.description }}</p>
+                    <div class="row mt-4">
+                        <div class="col-6 col-md-3 mb-3">
+                            <div class="text-center p-3 rounded-10" style="background:#0d0d1a;">
+                                <i class="fas fa-rupee-sign text-theme" style="font-size:24px;"></i>
+                                <h5 class="text-white mt-2 mb-0">₹{{ game.price_per_hour }}</h5>
+                                <small class="text-light">Per Hour</small>
+                            </div>
+                        </div>
+                        <div class="col-6 col-md-3 mb-3">
+                            <div class="text-center p-3 rounded-10" style="background:#0d0d1a;">
+                                <i class="fas fa-users text-theme" style="font-size:24px;"></i>
+                                <h5 class="text-white mt-2 mb-0">{{ game.max_players }}</h5>
+                                <small class="text-light">Max Players</small>
+                            </div>
+                        </div>
+                        <div class="col-6 col-md-3 mb-3">
+                            <div class="text-center p-3 rounded-10" style="background:#0d0d1a;">
+                                <i class="fas fa-calendar-check text-theme" style="font-size:24px;"></i>
+                                <h5 class="text-white mt-2 mb-0">{{ slots.count }}</h5>
+                                <small class="text-light">Slots Open</small>
+                            </div>
+                        </div>
+                        <div class="col-6 col-md-3 mb-3">
+                            <div class="text-center p-3 rounded-10" style="background:#0d0d1a;">
+                                <i class="fas fa-check-circle text-theme" style="font-size:24px;"></i>
+                                <h5 class="text-white mt-2 mb-0">{% if game.is_active %}Active{% else %}Inactive{% endif %}</h5>
+                                <small class="text-light">Status</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Available Slots -->
+            <div class="col-lg-5">
+                <div class="p-4 rounded-10" style="background:#1a1a2e;border:1px solid rgba(98,64,207,0.3);">
+                    <h4 class="text-white mb-4"><i class="fas fa-clock me-2 text-theme"></i>Available Slots</h4>
+                    {% if slots %}
+                        {% for slot in slots %}
+                        <div class="d-flex justify-content-between align-items-center p-3 mb-3 rounded-10" style="background:#0d0d1a;border:1px solid rgba(98,64,207,0.2);">
+                            <div>
+                                <h6 class="text-white mb-1">{{ slot.date|date:"d M Y" }}</h6>
+                                <small class="text-light"><i class="far fa-clock me-1"></i>{{ slot.start_time|time:"h:i A" }} - {{ slot.end_time|time:"h:i A" }}</small>
+                            </div>
+                            <a href="/book-slot?game_id={{ game.id }}" class="th-btn" style="padding:8px 16px;font-size:12px;">BOOK</a>
+                        </div>
+                        {% endfor %}
+                    {% else %}
+                        <div class="text-center p-4">
+                            <i class="fas fa-calendar-times" style="font-size:40px;color:rgba(255,255,255,0.2);"></i>
+                            <p class="text-light mt-3">No slots available currently.</p>
+                        </div>
+                    {% endif %}
+
+                    {% if slots %}
+                    <a href="/book-slot?game_id={{ game.id }}" class="th-btn w-100 mt-3">BOOK A SLOT <i class="fa-solid fa-arrow-right ms-2"></i></a>
+                    {% endif %}
+                </div>
+
+                <!-- Feedbacks -->
+                {% if feedbacks %}
+                <div class="p-4 rounded-10 mt-4" style="background:#1a1a2e;">
+                    <h4 class="text-white mb-3"><i class="fas fa-star me-2 text-theme"></i>Player Reviews</h4>
+                    {% for fb in feedbacks %}
+                    <div class="p-3 mb-3 rounded-10" style="background:#0d0d1a;">
+                        <div class="d-flex justify-content-between mb-2">
+                            <strong class="text-white">{{ fb.user.username }}</strong>
+                            <span class="text-theme">
+                                {% for i in "12345" %}
+                                    {% if forloop.counter <= fb.rating %}<i class="fas fa-star"></i>{% else %}<i class="far fa-star"></i>{% endif %}
+                                {% endfor %}
+                            </span>
+                        </div>
+                        <p class="text-light mb-0" style="font-size:14px;">{{ fb.message }}</p>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

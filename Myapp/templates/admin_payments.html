@@ -1,0 +1,35 @@
+{% extends 'admin_base.html' %}
+{% block title %}Payments{% endblock %}
+{% block nav_payments %}active{% endblock %}
+{% block page_title %}<i class="fas fa-credit-card me-2" style="color:var(--primary);"></i> Payment Records{% endblock %}
+
+{% block admin_content %}
+<div class="card-panel">
+    <h5 class="mb-4">All Payments ({{ payments.count }})</h5>
+    <div class="table-responsive">
+        <table class="admin-table">
+            <thead><tr><th>#</th><th>User</th><th>Booking #</th><th>Amount</th><th>Razorpay Payment ID</th><th>Razorpay Order ID</th><th>Date</th><th>Status</th></tr></thead>
+            <tbody>
+                {% for p in payments %}
+                <tr>
+                    <td>{{ p.id }}</td>
+                    <td style="color:#fff;">{{ p.booking.user.username }}</td>
+                    <td>{{ p.booking.id }}</td>
+                    <td style="color:var(--success);">₹{{ p.amount }}</td>
+                    <td style="font-size:11px;">{{ p.razorpay_payment_id|default:"N/A" }}</td>
+                    <td style="font-size:11px;">{{ p.razorpay_order_id|default:"N/A"|truncatechars:25 }}</td>
+                    <td>{{ p.paid_at|date:"d M Y h:i A" }}</td>
+                    <td>
+                        {% if p.status == 'success' %}<span class="badge-status badge-success">Success</span>
+                        {% elif p.status == 'pending' %}<span class="badge-status badge-warning">Pending</span>
+                        {% else %}<span class="badge-status badge-danger">Failed</span>{% endif %}
+                    </td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="8" class="text-center">No payments recorded yet.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

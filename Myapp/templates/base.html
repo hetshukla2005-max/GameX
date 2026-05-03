@@ -1,0 +1,215 @@
+<!doctype html>
+<html class="no-js" lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <title>{% block title %}GameX Gaming Zone{% endblock %}</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1,shrink-to-fit=no">
+    <link rel="icon" type="image/png" sizes="32x32" href="/static/img/favicons/favicon-32x32.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com/">
+    <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Goldman:wght@400;700&family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/app.min.css">
+    <link rel="stylesheet" href="/static/css/fontawesome.min.css">
+    <link rel="stylesheet" href="/static/css/style.css">
+    {% block extra_css %}{% endblock %}
+    <style>
+
+        .alert-gaming {
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-family: 'Poppins', sans-serif;
+        }
+        .alert-gaming.success { background: rgba(69, 248, 130, 0.15); border: 1px solid #45F882; color: #45F882; }
+        .alert-gaming.error { background: rgba(255, 82, 82, 0.15); border: 1px solid #ff5252; color: #ff5252; }
+        .alert-gaming.info { background: rgba(98, 64, 207, 0.15); border: 1px solid #6240CF; color: #c4b5fd; }
+    </style>
+</head>
+<body>
+    <!-- Preloader -->
+    <div class="preloader">
+        <button class="th-btn preloaderCls">CANCEL PRELOADER</button>
+        <div class="preloader-inner"><span class="loader"></span></div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div class="th-menu-wrapper">
+        <div class="th-menu-area text-center">
+            <button class="th-menu-toggle"><i class="fal fa-times"></i></button>
+            <div class="mobile-logo">
+                <a href="/"><span data-mask-src="/static/img/logo.svg" class="logo-mask"></span><img src="/static/img/logo.svg" alt="GameX"></a>
+            </div>
+            <div class="th-mobile-menu">
+                <ul>
+                    <li><a href="/">HOME</a></li>
+                    <li><a href="/about">ABOUT US</a></li>
+                    <li><a href="/games">GAMES</a></li>
+                    <li><a href="/contact">CONTACT</a></li>
+                    {% if request.session.user_id %}
+                        {% if request.session.role == 'admin' %}
+                        <li><a href="/admin-dashboard">ADMIN PANEL</a></li>
+                        {% else %}
+                        <li><a href="/user-dashboard">MY DASHBOARD</a></li>
+                        <li><a href="/change-password">CHANGE PASSWORD</a></li>
+                        {% endif %}
+                        <li><a href="/logout">LOGOUT</a></li>
+                    {% else %}
+                        <li><a href="/login">LOGIN</a></li>
+                        <li><a href="/signup">SIGNUP</a></li>
+                    {% endif %}
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="th-header header-default">
+        <div class="sticky-wrapper">
+            <div class="menu-area">
+                <div class="container">
+                    <div class="row align-items-center justify-content-between">
+                        <div class="col-auto">
+                            <div class="header-logo">
+                                <a href="/"><span data-mask-src="/static/img/logo.svg" class="logo-mask"></span> <img src="/static/img/logo.svg" alt="GameX"></a>
+                            </div>
+                        </div>
+                        <div class="col-auto">
+                            <nav class="main-menu d-none d-lg-inline-block">
+                                <ul>
+                                    <li><a href="/">HOME</a></li>
+                                    <li><a href="/about">ABOUT US</a></li>
+                                    <li><a href="/games">GAMES</a></li>
+                                    <li><a href="/contact">CONTACT</a></li>
+                                    {% if request.session.user_id %}
+                                        {% if request.session.role == 'admin' %}
+                                        <li><a href="/admin-dashboard">ADMIN PANEL</a></li>
+                                        {% else %}
+                                        <li class="menu-item-has-children">
+                                            <a href="/user-dashboard">MY ACCOUNT</a>
+                                            <ul class="sub-menu">
+                                                <li><a href="/user-dashboard">Dashboard</a></li>
+                                                <li><a href="/submit-feedback">Give Feedback</a></li>
+                                                <li><a href="/submit-complaint">File Complaint</a></li>
+                                                <li><a href="/change-password">Change Password</a></li>
+                                            </ul>
+                                        </li>
+                                        {% endif %}
+                                    {% endif %}
+                                </ul>
+                            </nav>
+                            <div class="header-button d-flex d-lg-none">
+                                <button type="button" class="th-menu-toggle"><span class="btn-border"></span><i class="far fa-bars"></i></button>
+                            </div>
+                        </div>
+                        <div class="col-auto d-none d-xl-block">
+                            <div class="header-button">
+                                {% if request.session.user_id %}
+                                    <span class="text-white me-3" style="font-family:'Poppins',sans-serif;font-size:14px;">
+                                        <i class="fas fa-user me-1"></i> {{ request.session.username }}
+                                    </span>
+                                    <a href="/logout" class="th-btn">LOGOUT <i class="fa-solid fa-arrow-right ms-2"></i></a>
+                                {% else %}
+                                    <a href="/login" class="th-btn">LOGIN <i class="fa-solid fa-arrow-right ms-2"></i></a>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="logo-bg"></div>
+            </div>
+        </div>
+    </header>
+
+    {% block breadcrumb %}{% endblock %}
+
+    {% block content %}{% endblock %}
+
+    <!-- Footer -->
+    <footer class="footer-wrapper footer-layout1">
+        <div class="container">
+            <div class="footer-top text-center">
+                <div class="footer-logo bg-repeat" data-bg-src="/static/img/bg/jiji-bg.png">
+                    <a href="/"><span data-mask-src="/static/img/logo.svg" class="logo-mask"></span> <img src="/static/img/logo.svg" alt="GameX"></a>
+                </div>
+                <div class="footer-links">
+                    <ul>
+                        <li><a href="/">HOME</a></li>
+                        <li><a href="/about">ABOUT US</a></li>
+                        <li><a href="/games">GAMES</a></li>
+                        <li><a href="/contact">CONTACT</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="container">
+            <div class="widget-area">
+                <div class="row justify-content-between">
+                    <div class="col-md-6 col-lg-auto">
+                        <div class="widget footer-widget">
+                            <h3 class="widget_title">Office <span class="text-theme">Location:</span></h3>
+                            <div class="th-widget-contact">
+                                <div class="info-box">
+                                    <p class="info-box_text">GameX Gaming Zone, Ahmedabad, Gujarat, India</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-auto">
+                        <div class="widget footer-widget">
+                            <h3 class="widget_title">Contact <span class="text-theme">Information:</span></h3>
+                            <div class="th-widget-contact">
+                                <div class="info-box">
+                                    <p class="info-box_text">
+                                        <a class="info-box_link" href="tel:+919876543210">+91 76230 95692</a>
+                                        <a class="info-box_link" href="mailto:info@gamex.com">bame@gamex.com</a>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-auto">
+                        <div class="widget footer-widget">
+                            <h3 class="widget_title">Follow <span class="text-theme">With Us:</span></h3>
+                            <div class="th-widget-contact">
+                                <div class="th-social style-mask">
+                                    <a class="facebook" href="#"><i class="fab fa-facebook-f"></i></a>
+                                    <a class="twitter" href="#"><i class="fab fa-twitter"></i></a>
+                                    <a class="instagram" href="#"><i class="fab fa-instagram"></i></a>
+                                    <a class="linkedin" href="#"><i class="fab fa-linkedin"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="copyright-wrap text-center bg-repeat" data-bg-src="/static/img/bg/jiji-bg.png">
+            <div class="container">
+                <div class="row align-items-center justify-content-center">
+                    <div class="col-lg-6">
+                        <p class="copyright-text bg-repeat" data-bg-src="/static/img/bg/jiji-bg.png">
+                            <i class="fal fa-copyright"></i> Copyright 2024 <a href="/">GameX Gaming Zone.</a> All Rights Reserved.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <div class="scroll-top">
+        <svg class="progress-circle svg-content" width="100%" height="100%" viewBox="-1 -1 102 102">
+            <path d="M50,1 a49,49 0 0,1 0,98 a49,49 0 0,1 0,-98" style="transition: stroke-dashoffset 10ms linear 0s; stroke-dasharray: 307.919, 307.919; stroke-dashoffset: 307.919;"></path>
+        </svg>
+    </div>
+<!--    <script>-->
+<!--    window.onload = function() {document.querySelector(".preloader").style.display = "none";};-->
+<!--    </script>-->
+
+    <script src="/static/js/vendor/jquery-3.7.1.min.js"></script>
+    <script src="/static/js/app.min.js"></script>
+    <script src="/static/js/main.js"></script>
+    <script src="/static/js/responsive.js"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

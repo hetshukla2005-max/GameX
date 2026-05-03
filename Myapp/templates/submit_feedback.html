@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% block title %}Submit Feedback - GameX Gaming Zone{% endblock %}
+
+{% block breadcrumb %}
+<div class="breadcumb-wrapper" data-bg-src="/static/img/bg/breadcumb-bg.jpg">
+    <div class="container">
+        <div class="breadcumb-content">
+            <h1 class="breadcumb-title">Submit Feedback</h1>
+            <ul class="breadcumb-menu"><li><a href="/">Home</a></li><li><a href="/user-dashboard">Dashboard</a></li><li>Feedback</li></ul>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block content %}
+<section class="space">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-6">
+                <div class="p-5 rounded-10" style="background:#1a1a2e;border:1px solid rgba(98,64,207,0.3);">
+                    <div class="text-center mb-4">
+                        <i class="fas fa-star text-theme" style="font-size:40px;"></i>
+                        <h3 class="text-white mt-3">Share Your Experience</h3>
+                    </div>
+                    <form method="POST" action="/submit-feedback">
+                        {% csrf_token %}
+                        <div class="mb-3">
+                            <label class="text-white mb-2">Select Game (Optional)</label>
+                            <select name="game_id" class="form-control" style="background:#0d0d1a;border:1px solid rgba(98,64,207,0.4);color:#fff;padding:12px 15px;border-radius:8px;">
+                                <option value="">General Feedback</option>
+                                {% for game in games %}
+                                <option value="{{ game.id }}">{{ game.name }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="text-white mb-2">Rating</label>
+                            <select name="rating" class="form-control" style="background:#0d0d1a;border:1px solid rgba(98,64,207,0.4);color:#fff;padding:12px 15px;border-radius:8px;">
+                                <option value="5">5 - Excellent</option>
+                                <option value="4">4 - Very Good</option>
+                                <option value="3">3 - Good</option>
+                                <option value="2">2 - Fair</option>
+                                <option value="1">1 - Poor</option>
+                            </select>
+                        </div>
+                        <div class="mb-4">
+                            <label class="text-white mb-2">Your Feedback</label>
+                            <textarea name="message" class="form-control" rows="5" placeholder="Tell us about your experience..." required style="background:#0d0d1a;border:1px solid rgba(98,64,207,0.4);color:#fff;padding:12px 15px;border-radius:8px;"></textarea>
+                        </div>
+                        <button type="submit" class="th-btn w-100">SUBMIT FEEDBACK <i class="fa-solid fa-arrow-right ms-2"></i></button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

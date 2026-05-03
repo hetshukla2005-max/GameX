@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block title %}Submit Complaint - GameX Gaming Zone{% endblock %}
+
+{% block breadcrumb %}
+<div class="breadcumb-wrapper" data-bg-src="/static/img/bg/breadcumb-bg.jpg">
+    <div class="container">
+        <div class="breadcumb-content">
+            <h1 class="breadcumb-title">File a Complaint</h1>
+            <ul class="breadcumb-menu"><li><a href="/">Home</a></li><li><a href="/user-dashboard">Dashboard</a></li><li>Complaint</li></ul>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block content %}
+<section class="space">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-6">
+                <div class="p-5 rounded-10" style="background:#1a1a2e;border:1px solid rgba(98,64,207,0.3);">
+                    <div class="text-center mb-4">
+                        <i class="fas fa-flag text-theme" style="font-size:40px;"></i>
+                        <h3 class="text-white mt-3">File a Complaint</h3>
+                        <p class="text-light">We'll get back to you as soon as possible</p>
+                    </div>
+                    <form method="POST" action="/submit-complaint">
+                        {% csrf_token %}
+                        <div class="mb-3">
+                            <label class="text-white mb-2">Subject</label>
+                            <input type="text" name="subject" class="form-control" placeholder="Complaint subject" required style="background:#0d0d1a;border:1px solid rgba(98,64,207,0.4);color:#fff;padding:12px 15px;border-radius:8px;">
+                        </div>
+                        <div class="mb-4">
+                            <label class="text-white mb-2">Description</label>
+                            <textarea name="message" class="form-control" rows="6" placeholder="Describe your issue in detail..." required style="background:#0d0d1a;border:1px solid rgba(98,64,207,0.4);color:#fff;padding:12px 15px;border-radius:8px;"></textarea>
+                        </div>
+                        <button type="submit" class="th-btn w-100">SUBMIT COMPLAINT <i class="fa-solid fa-arrow-right ms-2"></i></button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

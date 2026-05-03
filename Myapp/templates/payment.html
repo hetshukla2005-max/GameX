@@ -1,0 +1,132 @@
+{% extends 'base.html' %}
+{% block title %}Payment - GameX Gaming Zone{% endblock %}
+
+{% block breadcrumb %}
+<div class="breadcumb-wrapper" data-bg-src="/static/img/bg/breadcumb-bg.jpg">
+    <div class="container">
+        <div class="breadcumb-content">
+            <h1 class="breadcumb-title">Payment</h1>
+            <ul class="breadcumb-menu"><li><a href="/">Home</a></li><li>Payment</li></ul>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block content %}
+<section class="space">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-6">
+                <div class="p-5 rounded-10" style="background:#1a1a2e;border:1px solid rgba(98,64,207,0.3);">
+                    <div class="text-center mb-4">
+                        <i class="fas fa-credit-card text-theme" style="font-size:40px;"></i>
+                        <h2 class="text-white mt-3" style="font-size:24px;">Complete Payment</h2>
+                    </div>
+
+                    <!-- Booking Summary -->
+                    <div class="p-4 mb-4 rounded-10" style="background:#0d0d1a;">
+                        <h5 class="text-theme mb-3"><i class="fas fa-receipt me-2"></i>Booking Summary</h5>
+                        <table style="width:100%;color:#ccc;font-size:15px;">
+                            <tr><td class="pb-2">Game:</td><td class="pb-2 text-end text-white">{{ booking.game.name }}</td></tr>
+                            <tr><td class="pb-2">Date:</td><td class="pb-2 text-end text-white">{{ booking.slot.date|date:"d M Y" }}</td></tr>
+                            <tr><td class="pb-2">Time:</td><td class="pb-2 text-end text-white">{{ booking.slot.start_time|time:"h:i A" }} - {{ booking.slot.end_time|time:"h:i A" }}</td></tr>
+                            <tr><td class="pb-2">Players:</td><td class="pb-2 text-end text-white">{{ booking.num_players }}</td></tr>
+                            <tr style="border-top:1px solid rgba(98,64,207,0.3);"><td class="pt-3"><strong>Total Amount:</strong></td><td class="pt-3 text-end"><strong class="text-theme" style="font-size:20px;">₹{{ booking.total_price }}</strong></td></tr>
+                        </table>
+                    </div>
+
+                    <button id="pay-btn" class="th-btn w-100">
+                        <i class="fas fa-shield-alt me-2"></i>PAY ₹{{ booking.total_price }} SECURELY
+                    </button>
+                    <p class="text-center text-light mt-3" style="font-size:12px;"><i class="fas fa-lock me-1"></i>Secured by Razorpay</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script>
+    document.getElementById('pay-btn').addEventListener('click', function(e) {
+        e.preventDefault();
+        var options = {
+            "key": "{{ razorpay_key_id }}",
+            "amount": "{{ amount }}",
+            "currency": "{{ currency }}",
+            "name": "GameX Gaming Zone",
+            "description": "Booking #{{ booking.id }} - {{ booking.game.name }}",
+            "order_id": "{{ razorpay_order_id }}",
+            "handler": function (response) {
+                // Send payment details to server
+                var form = document.createElement('form');
+                form.method = 'POST';
+                form.action = '/payment-success';
+
+                var csrf = document.createElement('input');
+                csrf.type = 'hidden';
+                csrf.name = 'csrfmiddlewaretoken';
+                csrf.value = '{{ csrf_token }}';
+                form.appendChild(csrf);
+
+                var fields = {
+                    'razorpay_payment_id': response.razorpay_payment_id,
+                    'razorpay_order_id': response.razorpay_order_id,
+                    'razorpay_signature': response.razorpay_signature,
+                    'booking_id': '{{ booking.id }}'
+                };
+
+                for (var key in fields) {
+                    var input = document.createElement('input');
+                    input.type = 'hidden';
+                    input.name = key;
+                    input.value = fields[key];
+                    form.appendChild(input);
+                }
+
+                document.body.appendChild(form);
+
+                // Use AJAX instead for better UX
+                fetch('/payment-success', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                        'X-CSRFToken': '{{ csrf_token }}'
+                    },
+                    body: new URLSearchParams(fields).toString() + '&csrfmiddlewaretoken={{ csrf_token }}'
+                })
+                .then(res => res.json())
+                .then(data => {
+                    if (data.status === 'success') {
+                        alert('Payment Successful! Your booking is confirmed.');
+                        window.location.href = '/user-dashboard';
+                    } else {
+                        alert('Payment processing issue. Please contact support.');
+                        window.location.href = '/user-dashboard';
+                    }
+                })
+                .catch(err => {
+                    alert('Payment recorded. Redirecting to dashboard...');
+                    window.location.href = '/user-dashboard';
+                });
+            },
+            "prefill": {
+                "name": "{{ user.username }}",
+                "email": "{{ user.email }}",
+                "contact": "{{ user.phone }}"
+            },
+            "theme": {
+                "color": "#6240CF"
+            },
+            "modal": {
+                "ondismiss": function() {
+                    alert('Payment cancelled.');
+                }
+            }
+        };
+        var rzp = new Razorpay(options);
+        rzp.open();
+    });
+</script>
+{% endblock %}

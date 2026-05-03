@@ -1,0 +1,50 @@
+{% extends 'admin_base.html' %}
+{% block title %}Manage Bookings{% endblock %}
+{% block nav_bookings %}active{% endblock %}
+{% block page_title %}<i class="fas fa-calendar-check me-2" style="color:var(--primary);"></i> Manage Bookings{% endblock %}
+
+{% block admin_content %}
+<div class="card-panel">
+    <h5 class="mb-4">All Bookings ({{ bookings.count }})</h5>
+    <div class="table-responsive">
+        <table class="admin-table">
+            <thead><tr><th>#</th><th>User</th><th>Game</th><th>Date</th><th>Time</th><th>Players</th><th>Amount</th><th>Razorpay ID</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody>
+                {% for b in bookings %}
+                <tr>
+                    <td>{{ b.id }}</td>
+                    <td style="color:#fff;">{{ b.user.username }}</td>
+                    <td>{{ b.game.name }}</td>
+                    <td>{{ b.slot.date|date:"d M Y" }}</td>
+                    <td style="font-size:12px;">{{ b.slot.start_time|time:"h:i A" }}-{{ b.slot.end_time|time:"h:i A" }}</td>
+                    <td>{{ b.num_players }}</td>
+                    <td style="color:var(--success);">₹{{ b.total_price }}</td>
+                    <td style="font-size:11px;">{{ b.razorpay_order_id|default:"N/A"|truncatechars:20 }}</td>
+                    <td>
+                        {% if b.status == 'confirmed' %}<span class="badge-status badge-success">Confirmed</span>
+                        {% elif b.status == 'pending' %}<span class="badge-status badge-warning">Pending</span>
+                        {% elif b.status == 'cancelled' %}<span class="badge-status badge-danger">Cancelled</span>
+                        {% else %}<span class="badge-status badge-primary">{{ b.status|title }}</span>{% endif %}
+                    </td>
+                    <td>
+                        {% if b.status != 'cancelled' and b.status != 'completed' %}
+                        <form method="POST" action="/admin-update-booking/{{ b.id }}" style="display:inline;">
+                            {% csrf_token %}
+                            <select name="status" class="form-control form-control-dark" style="width:auto;display:inline;padding:4px 8px;font-size:12px;" onchange="this.form.submit()">
+                                <option value="">Change...</option>
+                                <option value="confirmed">Confirm</option>
+                                <option value="cancelled">Cancel</option>
+                                <option value="completed">Complete</option>
+                            </select>
+                        </form>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="10" class="text-center">No bookings yet.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+{% block title %}Sign Up - GameX Gaming Zone{% endblock %}
+
+{% block breadcrumb %}
+<div class="breadcumb-wrapper" data-bg-src="/static/img/bg/breadcumb-bg.jpg">
+    <div class="container">
+        <div class="breadcumb-content">
+            <h1 class="breadcumb-title">Sign Up</h1>
+            <ul class="breadcumb-menu"><li><a href="/">Home</a></li><li>Sign Up</li></ul>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block content %}
+<section class="space">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-7 col-md-9">
+                <div class="p-5 rounded-10" style="background: #1a1a2e; border: 1px solid rgba(98,64,207,0.3);">
+                    <div class="text-center mb-4">
+                        <h2 class="sec-title text-white" style="font-size:28px;">Create Account <span class="text-theme">!</span></h2>
+                        <p class="text-light">Join GameX Gaming Zone today</p>
+                    </div>
+
+                    {% if error %}
+                    <div class="alert-gaming error"><i class="fas fa-exclamation-circle me-2"></i>{{ error }}</div>
+                    {% endif %}
+
+                    <form method="POST" action="/signup">
+                        {% csrf_token %}
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="text-white mb-2"><i class="fas fa-user me-2"></i>Username</label>
+                                <input type="text" name="username" class="form-control" placeholder="Choose a username" required style="background:#0d0d1a;border:1px solid rgba(98,64,207,0.4);color:#fff;padding:12px 15px;border-radius:8px;">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="text-white mb-2"><i class="fas fa-envelope me-2"></i>Email</label>
+                                <input type="email" name="email" class="form-control" placeholder="Enter your email" required style="background:#0d0d1a;border:1px solid rgba(98,64,207,0.4);color:#fff;padding:12px 15px;border-radius:8px;">
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="text-white mb-2"><i class="fas fa-phone me-2"></i>Phone</label>
+                            <input type="text" name="phone" class="form-control" placeholder="Enter your phone number" style="background:#0d0d1a;border:1px solid rgba(98,64,207,0.4);color:#fff;padding:12px 15px;border-radius:8px;">
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="text-white mb-2"><i class="fas fa-lock me-2"></i>Password</label>
+                                <input type="password" name="password" class="form-control" placeholder="Create password" required style="background:#0d0d1a;border:1px solid rgba(98,64,207,0.4);color:#fff;padding:12px 15px;border-radius:8px;">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="text-white mb-2"><i class="fas fa-lock me-2"></i>Confirm Password</label>
+                                <input type="password" name="confirm_password" class="form-control" placeholder="Confirm password" required style="background:#0d0d1a;border:1px solid rgba(98,64,207,0.4);color:#fff;padding:12px 15px;border-radius:8px;">
+                            </div>
+                        </div>
+                        <button type="submit" class="th-btn w-100 mt-2">SIGN UP <i class="fa-solid fa-arrow-right ms-2"></i></button>
+                    </form>
+                    <p class="text-center mt-4 text-light">Already have an account? <a href="/login" class="text-theme">Login</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

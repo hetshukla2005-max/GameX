@@ -1,0 +1,48 @@
+{% extends 'admin_base.html' %}
+{% block title %}Add Game{% endblock %}
+{% block nav_games %}active{% endblock %}
+{% block page_title %}<i class="fas fa-plus-circle me-2" style="color:var(--primary);"></i> Add New Game{% endblock %}
+
+{% block admin_content %}
+<div class="card-panel">
+    <form method="POST" action="/admin-add-game" enctype="multipart/form-data">
+        {% csrf_token %}
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label class="mb-2 text-white">Game Name</label>
+                <input type="text" name="name" class="form-control form-control-dark" placeholder="Enter game name" required>
+            </div>
+            <div class="col-md-6 mb-3">
+                <label class="mb-2 text-white">Category</label>
+                <select name="category" class="form-control form-control-dark">
+                    {% for val, label in categories %}
+                    <option value="{{ val }}">{{ label }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+        </div>
+        <div class="mb-3">
+            <label class="mb-2 text-white">Description</label>
+            <textarea name="description" class="form-control form-control-dark" rows="4" placeholder="Game description" required></textarea>
+        </div>
+        <div class="row">
+            <div class="col-md-4 mb-3">
+                <label class="mb-2 text-white">Price Per Hour (₹)</label>
+                <input type="number" name="price_per_hour" step="0.01" class="form-control form-control-dark" placeholder="e.g. 150" required>
+            </div>
+            <div class="col-md-4 mb-3">
+                <label class="mb-2 text-white">Max Players</label>
+                <input type="number" name="max_players" class="form-control form-control-dark" value="1" min="1" required>
+            </div>
+            <div class="col-md-4 mb-3">
+                <label class="mb-2 text-white">Game Image</label>
+                <input type="file" name="image" class="form-control form-control-dark" accept="image/*">
+            </div>
+        </div>
+        <div class="d-flex gap-2">
+            <button type="submit" class="btn-primary-custom"><i class="fas fa-save me-1"></i> Save Game</button>
+            <a href="/admin-games" class="btn-primary-custom" style="background:#333;">Cancel</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

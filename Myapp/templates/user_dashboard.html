@@ -1,0 +1,122 @@
+{% extends 'base.html' %}
+{% block title %}My Dashboard - GameX Gaming Zone{% endblock %}
+
+{% block breadcrumb %}
+<div class="breadcumb-wrapper" data-bg-src="/static/img/bg/breadcumb-bg.jpg">
+    <div class="container">
+        <div class="breadcumb-content">
+            <h1 class="breadcumb-title">My Dashboard</h1>
+            <ul class="breadcumb-menu"><li><a href="/">Home</a></li><li>Dashboard</li></ul>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block content %}
+<section class="space">
+    <div class="container">
+        <!-- Welcome -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="p-4 rounded-10" style="background:linear-gradient(135deg,#1a1a2e 0%,#16213e 100%);border:1px solid rgba(98,64,207,0.3);">
+                    <div class="d-flex flex-wrap justify-content-between align-items-center">
+                        <div>
+                            <h3 class="text-white mb-1">Welcome back, <span class="text-theme">{{ user.username }}</span>!</h3>
+                            <p class="text-light mb-0">{{ user.email }}</p>
+                        </div>
+                        <div class="d-flex gap-2 mt-2 mt-md-0">
+                            <a href="/games" class="th-btn" style="padding:10px 20px;font-size:13px;"><i class="fas fa-gamepad me-1"></i> BROWSE GAMES</a>
+                            <a href="/submit-feedback" class="th-btn style2" style="padding:10px 20px;font-size:13px;"><i class="fas fa-star me-1"></i> FEEDBACK</a>
+                            <a href="/submit-complaint" class="th-btn style2" style="padding:10px 20px;font-size:13px;"><i class="fas fa-flag me-1"></i> COMPLAINT</a>
+                            <a href="/change-password" class="th-btn style2" style="padding:10px 20px;font-size:13px;"><i class="fas fa-key me-1"></i> CHANGE PASSWORD</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stats Cards -->
+        <div class="row mb-4">
+            <div class="col-md-4 mb-3">
+                <div class="text-center p-4 rounded-10" style="background:#1a1a2e;border:1px solid rgba(98,64,207,0.2);">
+                    <i class="fas fa-calendar-check text-theme" style="font-size:30px;"></i>
+                    <h3 class="text-white mt-2 mb-0">{{ bookings.count }}</h3>
+                    <p class="text-light mb-0">Total Bookings</p>
+                </div>
+            </div>
+            <div class="col-md-4 mb-3">
+                <div class="text-center p-4 rounded-10" style="background:#1a1a2e;border:1px solid rgba(98,64,207,0.2);">
+                    <i class="fas fa-star text-theme" style="font-size:30px;"></i>
+                    <h3 class="text-white mt-2 mb-0">{{ feedbacks.count }}</h3>
+                    <p class="text-light mb-0">Feedbacks Given</p>
+                </div>
+            </div>
+            <div class="col-md-4 mb-3">
+                <div class="text-center p-4 rounded-10" style="background:#1a1a2e;border:1px solid rgba(98,64,207,0.2);">
+                    <i class="fas fa-flag text-theme" style="font-size:30px;"></i>
+                    <h3 class="text-white mt-2 mb-0">{{ complaints.count }}</h3>
+                    <p class="text-light mb-0">Complaints Filed</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Booking History -->
+        <div class="p-4 rounded-10 mb-4" style="background:#1a1a2e;border:1px solid rgba(98,64,207,0.2);">
+            <h4 class="text-white mb-4"><i class="fas fa-history me-2 text-theme"></i>Booking History</h4>
+            {% if bookings %}
+            <div class="table-responsive">
+                <table class="table" style="color:#ccc;">
+                    <thead style="border-bottom:2px solid rgba(98,64,207,0.3);">
+                        <tr>
+                            <th class="text-white">#</th>
+                            <th class="text-white">Game</th>
+                            <th class="text-white">Date</th>
+                            <th class="text-white">Time</th>
+                            <th class="text-white">Players</th>
+                            <th class="text-white">Amount</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for b in bookings %}
+                        <tr style="border-bottom:1px solid rgba(255,255,255,0.05);">
+                            <td>{{ b.id }}</td>
+                            <td>{{ b.game.name }}</td>
+                            <td>{{ b.slot.date|date:"d M Y" }}</td>
+                            <td>{{ b.slot.start_time|time:"h:i A" }} - {{ b.slot.end_time|time:"h:i A" }}</td>
+                            <td>{{ b.num_players }}</td>
+                            <td class="text-theme">₹{{ b.total_price }}</td>
+
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <p class="text-light text-center">No bookings yet. <a href="/games" class="text-theme">Browse games</a> to book your first slot!</p>
+            {% endif %}
+        </div>
+
+        <!-- Complaints -->
+        {% if complaints %}
+        <div class="p-4 rounded-10" style="background:#1a1a2e;border:1px solid rgba(98,64,207,0.2);">
+            <h4 class="text-white mb-4"><i class="fas fa-flag me-2 text-theme"></i>My Complaints</h4>
+            {% for c in complaints %}
+            <div class="p-3 mb-3 rounded-10" style="background:#0d0d1a;">
+                <div class="d-flex justify-content-between mb-2">
+                    <strong class="text-white">{{ c.subject }}</strong>
+                    <span class="badge" style="background:rgba(98,64,207,0.2);color:#c4b5fd;">{{ c.get_status_display }}</span>
+                </div>
+                <p class="text-light mb-1" style="font-size:14px;">{{ c.message }}</p>
+                {% if c.admin_reply %}
+                <div class="mt-2 p-2 rounded" style="background:rgba(69,248,130,0.05);border-left:3px solid #45F882;">
+                    <small class="text-theme"><i class="fas fa-reply me-1"></i>Admin Reply:</small>
+                    <p class="text-light mb-0" style="font-size:13px;">{{ c.admin_reply }}</p>
+                </div>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

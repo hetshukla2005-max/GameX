@@ -1,0 +1,39 @@
+{% extends 'admin_base.html' %}
+{% block title %}Manage Slots{% endblock %}
+{% block nav_slots %}active{% endblock %}
+{% block page_title %}<i class="fas fa-clock me-2" style="color:var(--primary);"></i> Manage Slots{% endblock %}
+
+{% block admin_content %}
+<div class="card-panel">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h5>All Slots ({{ slots.count }})</h5>
+        <a href="/admin-add-slot" class="btn-primary-custom"><i class="fas fa-plus me-1"></i> Add New Slot</a>
+    </div>
+    <div class="table-responsive">
+        <table class="admin-table">
+            <thead><tr><th>#</th><th>Game</th><th>Date</th><th>Start Time</th><th>End Time</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody>
+                {% for s in slots %}
+                <tr>
+                    <td>{{ s.id }}</td>
+                    <td style="color:#fff;">{{ s.game.name }}</td>
+                    <td>{{ s.date|date:"d M Y" }}</td>
+                    <td>{{ s.start_time|time:"h:i A" }}</td>
+                    <td>{{ s.end_time|time:"h:i A" }}</td>
+                    <td>
+                        {% if s.status == 'available' %}<span class="badge-status badge-success">Available</span>
+                        {% elif s.status == 'booked' %}<span class="badge-status badge-warning">Booked</span>
+                        {% else %}<span class="badge-status badge-danger">Maintenance</span>{% endif %}
+                    </td>
+                    <td>
+                        <a href="/admin-delete-slot/{{ s.id }}" class="btn-danger-custom" onclick="return confirm('Delete this slot?');"><i class="fas fa-trash"></i></a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="7" class="text-center">No slots created yet.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,138 @@
+{% extends 'admin_base.html' %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block nav_dashboard %}active{% endblock %}
+{% block page_title %}<i class="fas fa-th-large me-2" style="color:var(--primary);"></i> Dashboard Overview{% endblock %}
+
+{% block admin_content %}
+<!-- Stats -->
+<div class="row g-4 mb-4">
+    <div class="col-xl-3 col-md-6">
+        <div class="stat-card">
+            <div class="d-flex justify-content-between align-items-start">
+                <div>
+                    <p>Total Users</p>
+                    <h3>{{ total_users }}</h3>
+                </div>
+                <div class="icon" style="background:rgba(98,64,207,0.15);color:#c4b5fd;"><i class="fas fa-users"></i></div>
+            </div>
+        </div>
+    </div>
+    <div class="col-xl-3 col-md-6">
+        <div class="stat-card">
+            <div class="d-flex justify-content-between align-items-start">
+                <div>
+                    <p>Total Games</p>
+                    <h3>{{ total_games }}</h3>
+                </div>
+                <div class="icon" style="background:rgba(69,248,130,0.15);color:#45F882;"><i class="fas fa-gamepad"></i></div>
+            </div>
+        </div>
+    </div>
+    <div class="col-xl-3 col-md-6">
+        <div class="stat-card">
+            <div class="d-flex justify-content-between align-items-start">
+                <div>
+                    <p>Total Bookings</p>
+                    <h3>{{ total_bookings }}</h3>
+                </div>
+                <div class="icon" style="background:rgba(255,190,24,0.15);color:#FFBE18;"><i class="fas fa-calendar-check"></i></div>
+            </div>
+        </div>
+    </div>
+    <div class="col-xl-3 col-md-6">
+        <div class="stat-card">
+            <div class="d-flex justify-content-between align-items-start">
+                <div>
+                    <p>Total Revenue</p>
+                    <h3>₹{{ total_revenue }}</h3>
+                </div>
+                <div class="icon" style="background:rgba(36,255,242,0.15);color:#24FFF2;"><i class="fas fa-rupee-sign"></i></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-md-6">
+        <div class="stat-card">
+            <div class="d-flex justify-content-between align-items-start">
+                <div>
+                    <p>Open Complaints</p>
+                    <h3>{{ pending_complaints }}</h3>
+                </div>
+                <div class="icon" style="background:rgba(255,82,82,0.15);color:#ff5252;"><i class="fas fa-flag"></i></div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="stat-card">
+            <div class="d-flex justify-content-between align-items-start">
+                <div>
+                    <p>New Inquiries</p>
+                    <h3>{{ new_inquiries }}</h3>
+                </div>
+                <div class="icon" style="background:rgba(98,64,207,0.15);color:#c4b5fd;"><i class="fas fa-envelope"></i></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Recent Bookings -->
+<div class="card-panel">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h5><i class="fas fa-calendar-check me-2" style="color:var(--primary);"></i>Recent Bookings</h5>
+        <a href="/admin-bookings" class="btn-primary-custom">View All</a>
+    </div>
+    <div class="table-responsive">
+        <table class="admin-table">
+            <thead><tr><th>#</th><th>User</th><th>Game</th><th>Date</th><th>Amount</th><th>Status</th></tr></thead>
+            <tbody>
+                {% for b in recent_bookings %}
+                <tr>
+                    <td>{{ b.id }}</td>
+                    <td style="color:#fff;">{{ b.user.username }}</td>
+                    <td>{{ b.game.name }}</td>
+                    <td>{{ b.slot.date|date:"d M Y" }}</td>
+                    <td style="color:var(--success);">₹{{ b.total_price }}</td>
+                    <td>
+                        {% if b.status == 'confirmed' %}<span class="badge-status badge-success">Confirmed</span>
+                        {% elif b.status == 'pending' %}<span class="badge-status badge-warning">Pending</span>
+                        {% elif b.status == 'cancelled' %}<span class="badge-status badge-danger">Cancelled</span>
+                        {% else %}<span class="badge-status badge-primary">{{ b.status|title }}</span>{% endif %}
+                    </td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="6" class="text-center">No bookings yet.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Recent Payments -->
+<div class="card-panel">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h5><i class="fas fa-credit-card me-2" style="color:var(--primary);"></i>Recent Payments</h5>
+        <a href="/admin-payments" class="btn-primary-custom">View All</a>
+    </div>
+    <div class="table-responsive">
+        <table class="admin-table">
+            <thead><tr><th>#</th><th>User</th><th>Amount</th><th>Payment ID</th><th>Date</th><th>Status</th></tr></thead>
+            <tbody>
+                {% for p in recent_payments %}
+                <tr>
+                    <td>{{ p.id }}</td>
+                    <td style="color:#fff;">{{ p.booking.user.username }}</td>
+                    <td style="color:var(--success);">₹{{ p.amount }}</td>
+                    <td style="font-size:12px;">{{ p.razorpay_payment_id|default:"N/A" }}</td>
+                    <td>{{ p.paid_at|date:"d M Y" }}</td>
+                    <td><span class="badge-status badge-success">{{ p.status|title }}</span></td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="6" class="text-center">No payments yet.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
